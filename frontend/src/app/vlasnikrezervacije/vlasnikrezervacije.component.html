@@ -1,0 +1,47 @@
+<body>
+    <header>
+        <div class="container">
+            <h1>Planinske vikendice</h1>
+            <nav>
+                <ul>
+                    <li><a [routerLink]="['/vlasnik']">Moj profil</a></li>
+                    <li><a [routerLink]="['/vlasnikVikendice']">Moje vikendice</a></li>
+                    <li><a [routerLink]="['/vlasnikRezervacije']">Rezervacije mojih vikendica</a></li>
+                    <li><button (click)="logout()">Izloguj se</button></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <main>
+       <div class="container-vlasnik-rezervacije">
+        <h2>Rezervacije na čekanju</h2>
+            <div *ngIf="rezervacije.length > 0">
+            <div class="rezervacija-card" *ngFor="let r of rezervacije">
+            <ng-container *ngIf="r.tip === 'naCekanju'">
+                <h3>{{ r.vikendicaNaziv }}</h3>
+                <p><strong>Turista:</strong> {{ r.korisnik }}</p>
+                <p><strong>Broj odraslih:</strong> {{ r.odrasli }}</p>
+                <p><strong>Broj dece:</strong> {{ r.deca }}</p>
+                <p><strong>Od:</strong> {{ r.datumPocetka | date:'dd.MM.yyyy' }}</p>
+                <p><strong>Do:</strong> {{ r.datumKraja | date:'dd.MM.yyyy' }}</p>
+                <p><strong>Status:</strong> {{ r.tip }}</p>
+
+                <button (click)="potvrdi(r)">✅ Potvrdi</button>
+                <label>Unesite razlog odbijanja:</label>
+                <textarea [(ngModel)]="komentar_odbijeno"></textarea>
+                <button (click)="odbij(r)">❌ Odbij</button>
+            </ng-container>
+            </div>
+            </div>
+
+        </div>
+
+
+    </main>
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 My Website. All rights reserved.</p>
+        </div>
+    </footer>
+    </body>

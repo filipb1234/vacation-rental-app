@@ -1,0 +1,118 @@
+/* You can add global styles to this file, and also import other style files */
+/* Globalni stilovi (styles.css) */
+
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+
+
+  background-image: url('/pozadina.jpg');
+  background-size: cover;       /* slika pokriva celo telo */
+  background-repeat: no-repeat; /* ne ponavlja se */
+  background-position: center;  /* centrirana je */
+  background-attachment: fixed; /* ostaje na mestu prilikom skrolovanja */
+}
+
+
+header {
+  background: rgba(44, 62, 80, 0.9); /* malo providno da se vidi pozadina */
+  color: #fff;
+  padding: 15px 0;
+}
+
+header .container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+header nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 20px;
+}
+
+header nav ul li a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+header nav ul li a:hover {
+  text-decoration: underline;
+}
+
+
+main {
+  flex: 1;                       
+  width: 90%;
+  max-width: 1200px;
+  margin: 20px auto;
+  background: rgba(255, 255, 255, 0.85); /* poluprovidna bela pozadina da tekst bude čitljiv */
+  padding: 20px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  border-radius: 5px;
+}
+
+
+footer {
+  background: rgba(44, 62, 80, 0.9); 
+  color: #fff;
+  text-align: center;
+  padding: 15px 0;
+  margin-top: auto; 
+}
+
+footer .container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+
+button {
+  cursor: pointer;
+}
+
+input, select {
+  padding: 8px;
+  margin: 5px 0 15px 0;
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 3px;
+  border: 1px solid #ccc;
+}
+
+button {
+  background-color: #2c3e50;
+  color: #fff;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 3px;
+}
+
+button:hover {
+  background-color: #1b2733;
+}
+
+/*"node_modules/bootstrap/dist/css/bootstrap.min.css",  dodaj u angular.json u styles na pocetku*/
+

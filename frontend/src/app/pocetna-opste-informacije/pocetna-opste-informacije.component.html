@@ -1,0 +1,33 @@
+<body>
+<header>
+    <div class="container">
+        <h1>Planinske vikendice</h1>
+        <nav>
+            <ul>
+                <li><a [routerLink]="['']">Početna</a></li>
+                <li><a [routerLink]="['/pocetnaOpsteInformacije']">Opšte informacije</a></li>
+                <li><a [routerLink]="['/pocetnaPretragaISortiranje']">Vikendice u ponudi</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <div class="opste-informacije">
+        <h2>Opšte informacije</h2>
+        <ul>
+            <li>Ukupan broj vikendica: {{ brojVikendica }}</li>
+            <li>Ukupan broj registrovanih vlasnika: {{ brojVlasnika }}</li>
+            <li>Ukupan broj registrovanih turista: {{ brojTurista }}</li>
+            <li>Broj rezervacija u poslednja 24 časa: {{ rezervacijeUOvomDanu }}</li>
+            <li>Broj rezervacija u poslednjih 7 dana: {{ rezervacijeUOvojNedelji }}</li>
+            <li>Broj rezervacija u poslednjih 30 dana: {{ rezervacijeUOvomMesecu }}</li>
+        </ul>
+    </div>
+ </main>
+<footer>
+    <div class="container">
+        <p>&copy; 2025 My Website. All rights reserved.</p>
+    </div>
+</footer>
+</body>

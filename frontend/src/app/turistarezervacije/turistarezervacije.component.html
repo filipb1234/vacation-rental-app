@@ -1,0 +1,60 @@
+<body>
+    <header>
+        <div class="container">
+            <h1>Planinske vikendice</h1>
+            <nav>
+                <ul>
+                    <li><a [routerLink]="['/turista']">Moj profil</a></li>
+                    <li><a [routerLink]="['/turistaVikendice']">Lista svih vikendica</a></li>
+                    <li><a [routerLink]="['/turistaRezervacije']">Moje rezervacije</a></li>
+                    <li><button (click)="logout()">Izloguj se</button></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+   <main>
+  <div class="containerrezervacije">
+    <h2 class="section-title prihvacene">Prihvaćene rezervacije</h2>
+    <div *ngIf="rezervacijePrihvacene.length > 0">
+      <div class="rezervacija-card status-prihvacena" *ngFor="let r of rezervacijePrihvacene; let i = index">
+        <h3 class="rezervacija-naziv">{{ r.vikendicaNaziv }}-{{vikendicePrihvacene[i].mesto}}</h3>
+        <p><strong>Od:</strong> {{ r.datumPocetka | date:'dd.MM.yyyy' }}</p>
+        <p><strong>Do:</strong> {{ r.datumKraja | date:'dd.MM.yyyy' }}</p>
+        <p class="rezervacija-status"><strong>Status rezervacije:</strong> {{ r.tip }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="containerrezervacije">
+    <h2 class="section-title nacekanju">Rezervacije na čekanju</h2>
+    <div *ngIf="rezervacijeWaiting.length > 0">
+      <div class="rezervacija-card status-nacekanju" *ngFor="let r of rezervacijeWaiting; let i = index">
+        <h3 class="rezervacija-naziv">{{ r.vikendicaNaziv }}-{{vikendiceWaiting[i].mesto}}</h3>
+        <p><strong>Od:</strong> {{ r.datumPocetka | date:'dd.MM.yyyy' }}</p>
+        <p><strong>Do:</strong> {{ r.datumKraja | date:'dd.MM.yyyy' }}</p>
+        <p class="rezervacija-status"><strong>Status rezervacije:</strong> {{ r.tip }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="containerrezervacije">
+    <h2 class="section-title odbijene">Odbijene rezervacije</h2>
+    <div *ngIf="rezervacijeRejected.length > 0">
+      <div class="rezervacija-card status-odbijena" *ngFor="let r of rezervacijeRejected; let i = index">
+        <h3 class="rezervacija-naziv">{{ r.vikendicaNaziv }}-{{vikendiceRejected[i].mesto}}</h3>
+        <p><strong>Od:</strong> {{ r.datumPocetka | date:'dd.MM.yyyy' }}</p>
+        <p><strong>Do:</strong> {{ r.datumKraja | date:'dd.MM.yyyy' }}</p>
+        <p class="rezervacija-status"><strong>Status rezervacije:</strong> {{ r.tip }}</p>
+        <p><strong>Razlog odbijanja:</strong> {{ r.komentar_odbijeno }}</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 My Website. All rights reserved.</p>
+        </div>
+    </footer>
+    </body>

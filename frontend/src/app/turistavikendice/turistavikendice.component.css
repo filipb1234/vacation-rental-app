@@ -1,0 +1,106 @@
+
+.turista-vikendice-pretraga {
+  background: rgba(255, 255, 255, 0.85);
+  padding: 20px;
+  margin: 20px auto;
+  border-radius: 5px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  width: 100%;
+  max-width: 800px;
+}
+
+.turista-vikendice-pretraga table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: 0 0 5px rgba(0,0,0,0.1);
+}
+
+.turista-vikendice-pretraga th,
+.turista-vikendice-pretraga td {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid rgba(44,62,80,0.2);
+}
+
+.turista-vikendice-pretraga tr:last-child td {
+  border-bottom: none;
+}
+
+.turista-vikendice-pretraga div {
+  margin-bottom: 20px;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 5px;
+  box-shadow: 0 0 5px rgba(0,0,0,0.1);
+}
+
+.turista-vikendice-pretraga label {
+  margin-right: 10px;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.turista-vikendice-pretraga input,
+.turista-vikendice-pretraga select {
+  padding: 8px;
+  margin-right: 10px;
+  margin-bottom: 10px;
+  border-radius: 3px;
+  border: 1px solid #ccc;
+}
+
+.turista-vikendice-pretraga button {
+  background-color: #2c3e50;
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.turista-vikendice-pretraga button:hover {
+  background-color: #1b2733;
+}
+
+/* Link za detalje */
+.turista-vikendice-pretraga span {
+  color: blue;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ==========================
+   Tabele za vikendice
+========================== */
+.vikendice-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.vikendice-table th,
+.vikendice-table td {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid rgba(44,62,80,0.2);
+}
+
+.vikendice-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Link za detalje */
+.vikendice-table span {
+  color: blue;
+  text-decoration: underline;
+  cursor: pointer;
+}
+

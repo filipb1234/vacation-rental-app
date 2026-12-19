@@ -1,0 +1,144 @@
+
+.vikendice-lista {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 20px;
+  margin: 20px auto;
+  border-radius: 5px;
+  max-width: 1000px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.vikendice-lista h2 {
+  color: #2c3e50;
+  margin-top: 0;
+}
+
+.vikendica {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid #ccc;
+  padding: 15px;
+  margin-bottom: 20px;
+  border-radius: 5px;
+  box-shadow: 0 0 5px rgba(0,0,0,0.1);
+}
+
+.vikendica h3 {
+  margin-top: 0;
+  color: #2c3e50;
+}
+
+.vikendica p {
+  margin: 5px 0;
+  color: #2c3e50;
+}
+
+.vikendica .cenovnik h4,
+.vikendica .slike h4 {
+  margin-bottom: 5px;
+  color: #2c3e50;
+}
+
+.vikendica ul {
+  padding-left: 20px;
+}
+
+.vikendica ul li {
+  margin-bottom: 5px;
+}
+
+.vikendica .slike-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.vikendica .slike-grid img {
+  max-width: 150px;
+  max-height: 100px;
+  border-radius: 5px;
+  object-fit: cover;
+}
+
+.vikendica button {
+  background-color: #2c3e50;
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 3px;
+  cursor: pointer;
+  margin: 5px 5px 5px 0;
+}
+
+.vikendica button:hover {
+  background-color: #1b2733;
+}
+
+.vikendica label {
+  display: block;
+  margin: 5px 0;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.vikendica input,
+.vikendica select,
+.vikendica textarea {
+  width: 100%;
+  padding: 6px 8px;
+  margin-bottom: 8px;
+  border-radius: 3px;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+}
+
+.container h2 {
+  color: #2c3e50;
+}
+
+.container form {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 20px;
+  border-radius: 5px;
+  max-width: 600px;
+  margin: 20px auto;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.container form label {
+  font-weight: bold;
+  display: block;
+  margin: 10px 0 5px;
+  color: #2c3e50;
+}
+
+.container form input,
+.container form textarea,
+.container form select {
+  width: 100%;
+  padding: 8px;
+  border-radius: 3px;
+  border: 1px solid #ccc;
+  margin-bottom: 10px;
+  box-sizing: border-box;
+}
+
+.container form button {
+  background-color: #2c3e50;
+  color: #fff;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.container form button:hover {
+  background-color: #1b2733;
+}
+
+.slike-grid button {
+  margin-top: 5px;
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+

@@ -1,0 +1,23 @@
+<body>
+    <header>
+        <div class="container">
+            <h1>Planinske vikendice</h1>
+        </div>
+    </header>
+    
+    <main>
+    <h1>Admin login</h1>
+      <form (ngSubmit)="login()" #adminLogin="ngForm" class="adminLoginForm" >
+        <input type="text" name="username" [(ngModel)]="username" placeholder="Korisnicko ime" class="adminlogin" required>
+        <input type="password" name="password" [(ngModel)]="password" placeholder="Lozinka" class="adminlogin" required>
+        
+        <button type="submit" [disabled]="!adminLogin.form.valid" >Uloguj se</button>
+        <p *ngIf="errormsg">{{errormsg}}</p>
+      </form>  
+    </main>
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 My Website. All rights reserved.</p>
+        </div>
+    </footer>
+    </body>

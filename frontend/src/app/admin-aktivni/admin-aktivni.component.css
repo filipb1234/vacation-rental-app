@@ -1,0 +1,116 @@
+
+.table-title {
+  font-size: 22px;
+  color: #2c3e50;
+  margin: 20px 0 10px 0;
+}
+
+.zahtevi-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+  background: rgba(255,255,255,0.9);
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.zahtevi-table thead {
+  background-color: rgba(44, 62, 80, 0.9);
+  color: #fff;
+}
+
+.zahtevi-table th, .zahtevi-table td {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid rgba(44,62,80,0.2);
+}
+
+.zahtevi-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Slike u tabeli */
+.slika-tabela {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 3px;
+}
+
+/* Dugmići u tabeli */
+.zahtevi-table button {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  color: #fff;
+  margin-right: 5px;
+}
+
+.zahtevi-table .accept-btn {
+  background-color: #27ae60; 
+}
+
+.zahtevi-table .accept-btn:hover {
+  background-color: #1e8449;
+}
+
+.zahtevi-table .decline-btn {
+  background-color: #c0392b; 
+}
+
+.zahtevi-table .decline-btn:hover {
+  background-color: #922b21;
+}
+
+/* Dugmići za izmenu/blokiranje korisnika */
+.zahtevi-table button:not(.accept-btn):not(.decline-btn) {
+  background-color: #2c3e50;
+}
+
+.zahtevi-table button:not(.accept-btn):not(.decline-btn):hover {
+  background-color: #1b2733;
+}
+
+/* Forma za izmenu */
+.forma-izmena {
+  background: rgba(255,255,255,0.85);
+  padding: 15px;
+  border-radius: 5px;
+  box-shadow: 0 0 5px rgba(0,0,0,0.1);
+  margin: 15px 0 25px 0;
+}
+
+.forma-izmena h3 {
+  margin-top: 0;
+  color: #2c3e50;
+}
+
+.forma-izmena label {
+  display: block;
+  margin-bottom: 10px;
+  color: #2c3e50;
+  font-weight: bold;
+}
+
+.forma-izmena input {
+  padding: 6px 8px;
+  margin-right: 5px;
+  border-radius: 3px;
+  border: 1px solid #ccc;
+}
+
+.forma-izmena button {
+  margin-top: 5px;
+  padding: 6px 12px;
+  border-radius: 3px;
+  border: none;
+  color: #fff;
+  background-color: #2c3e50;
+  cursor: pointer;
+}
+
+.forma-izmena button:hover {
+  background-color: #1b2733;
+}

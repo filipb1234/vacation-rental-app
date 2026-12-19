@@ -1,0 +1,46 @@
+<body>
+    <header>
+        <div class="container">
+            <h1>Planinske vikendice</h1>
+            <nav>
+                <ul>
+                    <li><a [routerLink]="['/admin']">Zahtevi za registracijom</a></li>
+                    <li><a [routerLink]="['/adminaktivni']">Aktivirani korisnici</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <main>
+        <table class="zahtevi-table">
+            <thead>
+              <tr>
+                <th>Korisničko ime</th>
+                <th>Ime</th>
+                <th>Prezime</th>
+                <th>Email</th>
+                <th>Akcije</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let z of Zahtevi">
+                <td>{{z.kor_ime}}</td>
+                <td>{{z.ime}}</td>
+                <td>{{z.prezime}}</td>
+                <td>{{z.imejl}}</td>
+                <td>
+                  <button class="accept-btn" (click)="prihvati(z)">Prihvati</button>
+                  <button class="decline-btn" (click)="odbij(z)">Odbij</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+               
+    </main>
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 My Website. All rights reserved.</p>
+        </div>
+    </footer>
+    </body>
+

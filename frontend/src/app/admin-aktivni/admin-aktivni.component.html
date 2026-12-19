@@ -1,0 +1,176 @@
+<body>
+    <header>
+        <div class="container">
+            <h1>Planinske vikendice</h1>
+            <nav>
+                <ul>
+                    <li><a [routerLink]="['/admin']">Početna</a></li>
+                    <li><a [routerLink]="['/adminaktivni']">aktivni korisnici</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <main>
+        <!-- Naslov za vlasnike -->
+<h2 class="table-title">Turisti</h2>
+<!-- Tabela za vlasnike -->
+<table class="zahtevi-table" border="1">
+    <thead>
+        <tr>
+            <th>Korisničko ime</th>
+            <th>Ime</th>
+            <th>Prezime</th>
+            <th>Pol</th>
+            <th>Adresa</th>
+            <th>Kontakt telefon</th>
+            <th>Email</th>
+            <th>Kreditna kartica</th>
+            <th>Slika</th>
+            <th>Akcija</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let v of turisti">
+            <td>{{ v.kor_ime }}</td>
+            <td>{{ v.ime }}</td>
+            <td>{{ v.prezime }}</td>
+            <td>{{ v.pol }}</td>
+            <td>{{ v.adresa }}</td>
+            <td>{{ v.kontakt_telefon }}</td>
+            <td>{{ v.imejl }}</td>
+            <td>{{ v.kreditna_kartica }}</td>
+            <td><img [src]="v.slika" alt="Slika vlasnika" class="slika-tabela" /></td>
+            <td>
+                <button (click)="prikaziFormuZaIzmenuTuriste(v)">Izmeni</button>
+            </td>
+            <td>
+              <button (click)="blokirajkorisnika(v.kor_ime)">Blokiraj korisnika</button>
+              <button (click)="otkljucajkorisnika(v.kor_ime)">Otključaj korisnika</button>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+<div *ngIf="prikaz_forme" class="forma-izmena">
+  <h3>Izmeni podatke za: {{ korisnikZaIzmenu.kor_ime }}</h3>
+
+  <label>Ime:
+    <input type="text" [(ngModel)]="izmena_ime" name="ime" placeholder="Novo ime" />
+    <button (click)="promeniJednoPolje('ime', izmena_ime)">Promeni</button>
+  </label><br />
+
+  <label>Prezime:
+    <input type="text" [(ngModel)]="izmena_prezime" name="prezime" placeholder="Novo prezime" />
+    <button (click)="promeniJednoPolje('prezime', izmena_prezime)">Promeni</button>
+  </label><br />
+
+  <label>Adresa:
+    <input type="text" [(ngModel)]="izmena_adresa" name="adresa" placeholder="Nova adresa" />
+    <button (click)="promeniJednoPolje('adresa', izmena_adresa)">Promeni</button>
+  </label><br />
+
+  <label>Telefon:
+    <input type="text" [(ngModel)]="izmena_kontakt_telefon" name="kontakt_telefon" placeholder="Novi broj telefona" />
+    <button (click)="promeniJednoPolje('kontakt_telefon', izmena_kontakt_telefon)">Promeni</button>
+  </label><br />
+
+  <label>Email:
+    <input type="email" [(ngModel)]="izmena_imejl" name="imejl" placeholder="Novi email" />
+    <button (click)="promeniJednoPolje('imejl', izmena_imejl)">Promeni</button>
+  </label><br />
+
+  <label>Slika:
+    <input type="file" (change)="onFileSelected($event)" />
+    <button type="button" (click)="promeniSliku('slika', selectedFileBase64 ?? '')">Promeni</button>
+  </label>
+
+  <button type="button" (click)="otkaziIzmenu()">Zavrsi menjane</button>
+</div>
+
+
+<!-- Naslov za dekoratere -->
+<h2 class="table-title">Vlasnici</h2>
+<!-- Tabela za dekoratere -->
+<table class="zahtevi-table" border="1">
+    <thead>
+        <tr>
+            <th>Korisničko ime</th>
+            <th>Ime</th>
+            <th>Prezime</th>
+            <th>Pol</th>
+            <th>Adresa</th>
+            <th>Kontakt telefon</th>
+            <th>Email</th>
+            <th>Kreditna kartica</th>
+            <th>Slika</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let d of vlasnici">
+            <td>{{ d.kor_ime }}</td>
+            <td>{{ d.ime }}</td>
+            <td>{{ d.prezime }}</td>
+            <td>{{ d.pol }}</td>
+            <td>{{ d.adresa }}</td>
+            <td>{{ d.kontakt_telefon }}</td>
+            <td>{{ d.imejl }}</td>
+            <td>{{ d.kreditna_kartica }}</td>
+            <td><img [src]="d.slika" alt="Slika dekoratera" class="slika-tabela" /></td>
+            <td>
+                <button (click)="prikaziFormuZaIzmenuVlasnika(d)">Izmeni</button>
+            </td>
+            <td>
+              <button (click)="blokirajkorisnika(d.kor_ime)">Blokiraj korisnika</button>
+              <button (click)="otkljucajkorisnika(d.kor_ime)">Otključaj korisnika</button>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+<div *ngIf="prikaz_formeVlasnika" class="forma-izmena">
+  <h3>Izmeni podatke za: {{ vlasnikZaIzmenu.kor_ime }}</h3>
+
+  <label>Ime:
+    <input type="text" [(ngModel)]="izmena_ime" name="ime" placeholder="Novo ime" />
+    <button (click)="promeniJednoPolje('ime', izmena_ime)">Promeni</button>
+  </label><br />
+
+  <label>Prezime:
+    <input type="text" [(ngModel)]="izmena_prezime" name="prezime" placeholder="Novo prezime" />
+    <button (click)="promeniJednoPolje('prezime', izmena_prezime)">Promeni</button>
+  </label><br />
+
+  <label>Adresa:
+    <input type="text" [(ngModel)]="izmena_adresa" name="adresa" placeholder="Nova adresa" />
+    <button (click)="promeniJednoPolje('adresa', izmena_adresa)">Promeni</button>
+  </label><br />
+
+  <label>Telefon:
+    <input type="text" [(ngModel)]="izmena_kontakt_telefon" name="kontakt_telefon" placeholder="Novi broj telefona" />
+    <button (click)="promeniJednoPolje('kontakt_telefon', izmena_kontakt_telefon)">Promeni</button>
+  </label><br />
+
+  <label>Email:
+    <input type="email" [(ngModel)]="izmena_imejl" name="imejl" placeholder="Novi email" />
+    <button (click)="promeniJednoPolje('imejl', izmena_imejl)">Promeni</button>
+  </label><br />
+
+  <label>Slika:
+    <input type="file" (change)="onFileSelected($event)" />
+    <button type="button" (click)="promeniSliku('slika', selectedFileBase64 ?? '')">Promeni</button>
+  </label>
+
+  <button type="button" (click)="otkaziIzmenuVlasnika()">Zavrsi menjane</button>
+</div>
+
+
+
+          
+</main>
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 My Website. All rights reserved.</p>
+        </div>
+    </footer>
+</body>

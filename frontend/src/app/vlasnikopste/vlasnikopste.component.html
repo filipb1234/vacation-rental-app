@@ -1,0 +1,31 @@
+<body>
+    <header>
+        <div class="container">
+            <h1>Planinske vikendice</h1>
+            <nav>
+                <ul>
+                    <li><a [routerLink]="['/vlasnik']">Moj profil</a></li>
+                    <li><a [routerLink]="['/vlasnikVikendice']">Moje vikendice</a></li>
+                    <li><a [routerLink]="['/vlasnikRezervacije']">Rezervacije mojih vikendica</a></li>
+                    <li><button (click)="logout()">Izloguj se</button></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <main>
+        <div class="labels-container">
+            <label>Ime: {{vlasnik.ime}} | <input type="text" [(ngModel)]="new_ime"> <button (click)="azuriraj_ime()">Azuriraj ime</button></label>
+            <label>Prezime: {{vlasnik.prezime}} | <input type="text" [(ngModel)]="new_prezime"> <button (click)="azuriraj_prezime()">Azuriraj prezime</button></label>
+            <label>Adresa: {{vlasnik.adresa}} | <input type="text" [(ngModel)]="new_adresa"> <button (click)="azuriraj_adresu()">Azuriraj adresu</button></label>
+            <label>kontakt telefon: {{vlasnik.kontakt_telefon}} | <input type="text" [(ngModel)]="new_kontakt_telefon"> <button (click)="azuriraj_kontakt_telefon()">Azuriraj kontakt telefon</button></label>
+            <label>Email: {{vlasnik.imejl}} | <input type="text" [(ngModel)]="new_imejl"> <button (click)="azuriraj_imejl()">Azuriraj email</button></label>
+            <label>Slika:  <img [src]="vlasnik.slika" alt="Slika dekoratera" class="slika-tabela" > | <input type="file" (change)="onFileSelected($event)"  name="slika" accept="image/jpeg, image/png"> <button (click)="promeniSliku()">Azuriraj sliku</button></label>
+          </div>
+    </main>
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 My Website. All rights reserved.</p>
+        </div>
+    </footer>
+    </body>

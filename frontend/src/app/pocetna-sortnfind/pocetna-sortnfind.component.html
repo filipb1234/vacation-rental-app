@@ -1,0 +1,81 @@
+<body>
+<header>
+    <div class="container">
+        <h1>Planinske vikendice</h1>
+        <nav>
+            <ul>
+                <li><a [routerLink]="['']">Početna</a></li>
+                <li><a [routerLink]="['/pocetnaOpsteInformacije']">Opšte informacije</a></li>
+                <li><a [routerLink]="['/pocetnaPretragaISortiranje']">Vikendice u ponudi</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+    <table>
+        <thead>
+            <tr>
+            <th>Naziv</th>
+            <th>Mesto</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let v of vikendice">
+            <td>
+                {{ v.naziv }}
+            </td>
+            <td>{{ v.mesto }}</td>
+            </tr>
+        </tbody>
+        </table>
+        <div class="pretraga-main">
+            <label for="kolona">Sortiraj po:</label>
+            <select id="kolona" [(ngModel)]="sortKolona">
+                <option value="naziv">Naziv</option>
+                <option value="mesto">Mesto</option>
+            </select>
+
+            <label for="pravac">Pravac:</label>
+            <select id="pravac" [(ngModel)]="sortPravac">
+                <option value="rastuce">Rastuće</option>
+                <option value="opadajuce">Opadajuće</option>
+            </select>
+
+            <button (click)="sortiraj()">Sortiraj</button>
+        </div>
+        <div class="pretraga-main">
+            <label for="naziv">Naziv:</label>
+            <input type="text" id="naziv" [(ngModel)]="searchNaziv">
+
+            <label for="mesto">Mesto:</label>
+            <input type="text" id="mesto" [(ngModel)]="searchMesto">
+
+            <button (click)="pretrazi()">Pretraži</button>
+            </div>
+
+            <!-- Tabela sa rezultatima pretrage -->
+            <table *ngIf="rezultatPretrage.length > 0">
+            <thead>
+                <tr>
+                <th>Naziv</th>
+                <th>Mesto</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let v of rezultatPretrage">
+                <td>{{ v.naziv }}</td>
+                <td>{{ v.mesto }}</td>
+                </tr>
+            </tbody>
+            </table>
+  
+  
+ </main>
+<footer>
+    <div class="container">
+        <p>&copy; 2025 My Website. All rights reserved.</p>
+    </div>
+</footer>
+</body>

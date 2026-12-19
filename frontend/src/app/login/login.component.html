@@ -1,0 +1,72 @@
+<body>
+<header>
+    <div class="container">
+        <h1>Planinske vikendice</h1>
+        <nav>
+            <ul>
+                <li><a [routerLink]="['']">Početna</a></li>
+                <li><a [routerLink]="['/pocetnaOpsteInformacije']">Opšte informacije</a></li>
+                <li><a [routerLink]="['/pocetnaPretragaISortiranje']">Vikendice u ponudi</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+<div class="login">  
+<label>Korisnicko ime:</label><input type="text" [(ngModel)]="username"><br>
+<label>Lozinka:</label><input type="password" [(ngModel)]="password"><br>
+<button (click)="login()">Uloguj se</button><br>
+</div> 
+
+<button (click)="otvoriFormuZaPromenuLozinke()">Promeni lozinku</button>
+
+
+<h1>Registracija novih korisnika</h1>
+<form (ngSubmit)="register()" #registerForm="ngForm" class="register">
+    <input type="text" [(ngModel)]="user.kor_ime" name="username" placeholder="Korisničko ime" class="registerform" required><br>
+    <input type="password" [(ngModel)]="user.lozinka" name="password" placeholder="Lozinka" class="registerform" required><br>
+    <input type="text" [(ngModel)]="user.ime" name="firstName" placeholder="Ime" class="registerform" required><br>
+    <input type="text" [(ngModel)]="user.prezime" name="lastName" placeholder="Prezime" class="registerform" required><br>
+    <select [(ngModel)]="user.pol" name="gender" class="registerform" required>
+        <option value="" disabled selected>Pol</option>
+      <option value="muski">Muški</option>
+      <option value="zenski">Ženski</option>
+    </select><br>
+    <input type="text" [(ngModel)]="user.adresa" name="address" placeholder="Adresa" class="registerform" required><br>
+    <input type="tel" [(ngModel)]="user.kontakt_telefon" name="phone" placeholder="Kontakt telefon" class="registerform" required><br>
+    <input type="email" [(ngModel)]="user.imejl" name="email" placeholder="Email" class="registerform" required><br>
+    <input type="text"  [(ngModel)]="user.kreditna_kartica" (ngModelChange)="validateCardNumber(user.kreditna_kartica)" name="creditCard" placeholder="Broj kreditne kartice" class="registerform" required>
+    <img *ngIf="cardType === 'diners'" src="/diners.png" alt="Diners" class="card-image">
+    <img *ngIf="cardType === 'mastercard'" src="/mastercard.png" alt="MasterCard" class="card-image">
+    <img *ngIf="cardType === 'visa'" src="/visa.png" alt="Visa" class="card-image"><br>
+  
+    <!-- File Upload za sliku -->
+    <input type="file" (change)="onFileSelected($event)"  name="slika" accept="image/jpeg, image/png" class="registerform"><br>
+  
+    <!-- Prikaz greške ako slika nije validna -->
+    <!--<p *ngIf="errorMessage">{{ errorMessage }}</p>
+    <p *ngIf="Successmessage" class="success">{{ Successmessage }}</p>-->
+
+    <select [(ngModel)]="user.tip" name="tip" class="registerform" required>
+        <option value="" disabled selected>Tip korisnika</option>
+      <option value="turista">Turista</option>
+      <option value="vlasnik">Vlasnik</option>
+    </select><br>
+  
+    <button type="submit" [disabled]="!registerForm.form.valid" class="registerbutton">Registruj se</button>
+  </form>
+
+  
+  
+
+  
+  
+</main>
+<footer>
+    <div class="container">
+        <p>&copy; 2025 My Website. All rights reserved.</p>
+    </div>
+</footer>
+</body>

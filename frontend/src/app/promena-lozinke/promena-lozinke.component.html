@@ -1,0 +1,34 @@
+<body>
+<header>
+    <div class="container">
+        <h1>Planinske vikendice</h1>
+    </div>
+</header>
+
+<main>
+    <div class="change-password">
+        <h2>Promena lozinke</h2>
+        <form (ngSubmit)="changePassword()" #changePasswordForm="ngForm">
+            <label for="username">Korisničko ime:</label>
+            <input type="text" id="username" [(ngModel)]="username" name="username" required>
+
+            <label for="oldPassword">Stara lozinka:</label>
+            <input type="password" id="oldPassword" [(ngModel)]="oldPassword" name="oldPassword" required>
+
+            <label for="newPassword">Nova lozinka:</label>
+            <input type="password" id="newPassword" [(ngModel)]="newPassword" name="newPassword" required>
+
+            <label for="confirmPassword">Potvrdi novu lozinku:</label>
+            <input type="password" id="confirmPassword" [(ngModel)]="confirmPassword" name="confirmPassword" required>
+
+            <button type="submit">Promeni lozinku</button>
+            <button type="button" (click)="cancel()">Otkaži</button>
+        </form>
+    </div>
+</main>
+<footer>
+    <div class="container">
+        <p>&copy; 2025 My Website. All rights reserved.</p>
+    </div>
+</footer>
+</body>

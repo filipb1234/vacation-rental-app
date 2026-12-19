@@ -1,0 +1,61 @@
+
+.containerrezervacije {
+  background: rgba(255,255,255,0.85);
+  padding: 20px;
+  margin: 20px auto;
+  border-radius: 5px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  width: 100%;
+  max-width: 800px;
+}
+
+.section-title {
+  margin-bottom: 15px;
+  font-size: 22px;
+  color: #2c3e50;
+}
+
+/* Statusi */
+.section-title.prihvacene {
+  color: green;
+}
+
+.section-title.nacekanju {
+  color: orange;
+}
+
+.section-title.odbijene {
+  color: red;
+}
+
+.rezervacija-card {
+  background: rgba(255,255,255,0.9);
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 5px;
+  box-shadow: 0 0 5px rgba(0,0,0,0.1);
+}
+
+.rezervacija-card.status-prihvacena {
+  border-left: 5px solid green;
+}
+
+.rezervacija-card.status-nacekanju {
+  border-left: 5px solid orange;
+}
+
+.rezervacija-card.status-odbijena {
+  border-left: 5px solid red;
+}
+
+.rezervacija-naziv {
+  margin: 0 0 10px 0;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.rezervacija-status {
+  font-weight: bold;
+  color: #2c3e50;
+}
+

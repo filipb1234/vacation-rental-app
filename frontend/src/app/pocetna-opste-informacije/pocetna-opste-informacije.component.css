@@ -1,0 +1,31 @@
+.opste-informacije {
+  max-width: 600px;
+  margin: 30px auto;
+  padding: 20px;
+  background: rgba(255,255,255,0.9);
+  border-radius: 5px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+.opste-informacije h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 24px;
+  color: #2c3e50;
+}
+
+.opste-informacije ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.opste-informacije ul li {
+  padding: 8px 0;
+  font-size: 16px;
+  border-bottom: 1px solid rgba(44, 62, 80, 0.2);
+}
+
+.opste-informacije ul li:last-child {
+  border-bottom: none;
+}

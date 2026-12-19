@@ -1,0 +1,71 @@
+<body>
+    <header>
+        <div class="container">
+            <h1>Planinske vikendice</h1>
+            <nav>
+                <ul>
+                    <li><a [routerLink]="['/turista']">Moj profil</a></li>
+                    <li><a [routerLink]="['/turistaVikendice']">Lista svih vikendica</a></li>
+                    <li><a [routerLink]="['/turistaRezervacije']">Moje rezervacije</a></li>
+                    <li><button (click)="logout()">Izloguj se</button></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <main>
+        <table class="vikendice-table">
+        <thead>
+            <tr>
+            <th>Naziv</th>
+            <th>Mesto</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let v of vikendice">
+            <td>
+                <span (click)="otvoriDetalje(v)" style="color:blue; text-decoration:underline; cursor:pointer;">
+                {{ v.naziv }}
+                </span>
+            </td>
+            <td>{{ v.mesto }}</td>
+            </tr>
+        </tbody>
+        </table>
+
+        <div class="turista-vikendice-pretraga">
+            <label for="naziv">Naziv:</label>
+            <input type="text" id="naziv" [(ngModel)]="searchNaziv">
+
+            <label for="mesto">Mesto:</label>
+            <input type="text" id="mesto" [(ngModel)]="searchMesto">
+
+            <button (click)="pretrazi()">Pretraži</button>
+            </div>
+
+            <!-- Tabela sa rezultatima pretrage -->
+            <table *ngIf="rezultatPretrage.length > 0">
+            <thead>
+                <tr>
+                <th>Naziv</th>
+                <th>Mesto</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let v of rezultatPretrage">
+                <td><span (click)="otvoriDetalje(v)" style="color:blue; text-decoration:underline; cursor:pointer;">
+                    {{ v.naziv }}
+                    </span>
+                </td>
+                <td>{{ v.mesto }}</td>
+                </tr>
+            </tbody>
+            </table>
+
+    </main>
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 My Website. All rights reserved.</p>
+        </div>
+    </footer>
+    </body>

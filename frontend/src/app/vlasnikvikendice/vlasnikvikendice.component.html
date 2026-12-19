@@ -1,0 +1,247 @@
+<body>
+    <header>
+        <div class="container">
+            <h1>Planinske vikendice</h1>
+            <nav>
+                <ul>
+                    <li><a [routerLink]="['/vlasnik']">Moj profil</a></li>
+                    <li><a [routerLink]="['/vlasnikVikendice']">Moje vikendice</a></li>
+                    <li><a [routerLink]="['/vlasnikRezervacije']">Rezervacije mojih vikendica</a></li>
+                    <li><button (click)="logout()">Izloguj se</button></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <main>
+    <div class="container">
+
+        <!-- Prikaz mojih vikendica -->
+        <div class="vikendice-lista" *ngIf="mojeVikendice && mojeVikendice.length > 0">
+            <h2>Moje vikendice</h2>
+
+            <div class="vikendica" *ngFor="let v of mojeVikendice">
+                <h3>{{ v.naziv }} - {{ v.mesto }}</h3>
+                <p><strong>Usluge:</strong> {{ v.usluge }}</p>
+                <p><strong>Kontakt:</strong> {{ v.kontakt_telefon }}</p>
+                <p><strong>Koordinate:</strong> {{ v.geografska_sirina }}, {{ v.geografska_duzina }}</p>
+                <iframe
+                    width="600"
+                    height="400"
+                    frameborder="0"
+                    scrolling="no"
+                    [src]="getOsmUrl(v.geografska_sirina, v.geografska_duzina) | safe">
+                </iframe>
+
+
+                <div class="cenovnik">
+                    <h4>Cenovnik:</h4>
+                    <ul>
+                        <li *ngFor="let c of v.cenovnik">
+                            Period: {{ c.pocetak_dan }}/{{ c.pocetak_mesec }} - {{ c.kraj_dan }}/{{ c.kraj_mesec }} | Cena: {{ c.cena }} €
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="slike">
+                    <h4>Slike:</h4>
+                    <div class="slike-grid">
+                        <img *ngFor="let s of v.slike" [src]="s" alt="Slika vikendice">
+                    </div>
+                </div>
+                <button (click)="obrisiVikendicu(v.vlasnik,v.naziv)">Obriši vikendicu</button>
+                <button (click)="prikaziFormu(v.naziv)" [disabled]="showForm">Ažuriraj vikendicu</button>
+
+                <!-- Forma za update -->
+                <div *ngIf="showForm && selektovanaVikendicanaziv === v.naziv">
+                <h4>Izmeni podatke za vikendicu: {{ v.naziv }}</h4>
+
+                <label>Novi naziv: <input [(ngModel)]="newNaziv"></label>
+                <button (click)="azurirajPolje('naziv', newNaziv)">Sačuvaj naziv</button>
+                <br />
+
+                <label>Novo mesto: <input [(ngModel)]="newMesto"></label>
+                <button (click)="azurirajPolje('mesto', newMesto)">Sačuvaj mesto</button>
+                <br />
+
+                <label>Nove usluge: <input [(ngModel)]="newUsluge"></label>
+                <button (click)="azurirajPolje('usluge', newUsluge)">Sačuvaj usluge</button>
+                <br />
+
+                <label>Novi telefon: <input [(ngModel)]="newKontaktTelefon"></label>
+                <button (click)="azurirajPolje('kontakt_telefon', newKontaktTelefon)">Sačuvaj telefon</button>
+
+                <h4>Cenovnik (dodatne cene)</h4>
+                    <ng-container *ngFor="let c of v.cenovnik">
+                    <li *ngIf="c.tip === 'dodatna'">
+                        Period: {{ c.pocetak_dan }}/{{ c.pocetak_mesec }} - {{ c.kraj_dan }}/{{ c.kraj_mesec }} | Cena: {{ c.cena }} €
+                        <button (click)="obrisiCenu(v.naziv, c)">Obriši cenu</button>
+                    </li>
+                    </ng-container>
+                     <label>
+                        Početak mesec:
+                        <select [(ngModel)]="novaCena.pocetak_mesec" name="pocetakMesec" required>
+                            <option *ngFor="let m of meseci" [value]="m.value">{{ m.naziv }}</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Početak dan:
+                        <select [(ngModel)]="novaCena.pocetak_dan" name="pocetakDan" required>
+                            <option *ngFor="let d of dani(novaCena.pocetak_mesec)" [value]="d">{{ d }}</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Kraj mesec:
+                        <select [(ngModel)]="novaCena.kraj_mesec" name="krajMesec" required>
+                            <option *ngFor="let m of meseci" [value]="m.value">{{ m.naziv }}</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Kraj dan:
+                        <select [(ngModel)]="novaCena.kraj_dan" name="krajDan" required>
+                            <option *ngFor="let d of dani(novaCena.kraj_mesec)" [value]="d">{{ d }}</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Cena:
+                        <input type="number" [(ngModel)]="novaCena.cena" name="cena" required>
+                    </label>
+
+                    <button type="button" 
+                        [disabled]="!validnaNovaCena()" 
+                        (click)="dodajDodatnuCenuUpdate(v.naziv,novaCena)">Dodaj u cenovnik</button>
+
+                    <br />
+                    <div class="slike">
+                    <h4>Slike:</h4>
+                    <div *ngFor="let s of v.slike" class="slike-grid">
+                    <img [src]="s" alt="Slika vikendice">
+                    <button (click)="obrisiSliku(v.naziv, s)">Obriši sliku</button>
+                    </div>
+                    </div>
+                    <div>
+                    <h3>Dodatne Slike</h3>
+                    <input type="file" multiple (change)="onFilesSelected($event)" required>
+                    <button (click)="dodajDodatneSlike(v.naziv)">Dodaj slike</button>
+                    </div>
+
+
+                <button (click)="zatvoriFormu()">Zatvori</button>
+                </div>
+            </div> <!-- kraj jedne vikendice -->
+        </div> <!-- kraj vikendice-lista -->
+
+        <!-- Forma za dodavanje nove vikendice -->
+        <div class="container">
+            <h2>Dodaj novu vikendicu</h2>
+            <form (ngSubmit)="dodajVikendicu()" #vikendicaForm="ngForm">
+
+                <label>
+                    Naziv vikendice:
+                    <input type="text" [(ngModel)]="vikendica.naziv" name="naziv" required>
+                </label>
+
+                <label>
+                    Mesto:
+                    <input type="text" [(ngModel)]="vikendica.mesto" name="mesto" required>
+                </label>
+
+                <label>
+                    Usluge:
+                    <textarea [(ngModel)]="vikendica.usluge" name="usluge" required></textarea>
+                </label>
+
+                <label>
+                    Kontakt telefon:
+                    <input type="text" [(ngModel)]="vikendica.kontakt_telefon" name="telefon" required>
+                </label>
+
+                <label>
+                    Geografska širina:
+                    <input type="text" [(ngModel)]="vikendica.geografska_sirina" name="sirina" required>
+                </label>
+
+                <label>
+                    Geografska duzina:
+                    <input type="text" [(ngModel)]="vikendica.geografska_duzina" name="duzina" required>
+                </label>
+
+                <!-- Fiksne cene -->
+                <h3>Cenovnik</h3>
+                <label>
+                    Cena za zimu:
+                    <input type="number" [(ngModel)]="zimaCena" name="zimaCena" required>
+                </label>
+
+                <label>
+                    Cena za leto:
+                    <input type="number" [(ngModel)]="letoCena" name="letoCena" required>
+                </label>
+
+                <!-- Dugme za prikaz dodatnog perioda -->
+                <button type="button" (click)="dodajDodatniPeriodKlik()">Dodaj specifičan period</button>
+
+                <!-- Forma za dodatni period -->
+                <div *ngIf="prikaziDodatnuCenu">
+                    <label>
+                        Početak mesec:
+                        <select [(ngModel)]="novaCena.pocetak_mesec" name="pocetakMesec" required>
+                            <option *ngFor="let m of meseci" [value]="m.value">{{ m.naziv }}</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Početak dan:
+                        <select [(ngModel)]="novaCena.pocetak_dan" name="pocetakDan" required>
+                            <option *ngFor="let d of dani(novaCena.pocetak_mesec)" [value]="d">{{ d }}</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Kraj mesec:
+                        <select [(ngModel)]="novaCena.kraj_mesec" name="krajMesec" required>
+                            <option *ngFor="let m of meseci" [value]="m.value">{{ m.naziv }}</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Kraj dan:
+                        <select [(ngModel)]="novaCena.kraj_dan" name="krajDan" required>
+                            <option *ngFor="let d of dani(novaCena.kraj_mesec)" [value]="d">{{ d }}</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Cena:
+                        <input type="number" [(ngModel)]="novaCena.cena" name="cena" required>
+                    </label>
+
+                    <button type="button" 
+                        [disabled]="!validnaNovaCena()" 
+                        (click)="dodajDodatnuCenu()">Dodaj u cenovnik</button>
+                </div>
+
+                <!-- Upload slika -->
+                <div>
+                    <h3>Slike</h3>
+                    <input type="file" multiple (change)="onFileSelected($event)" required>
+                </div>
+
+                <button type="submit" [disabled]="!vikendicaForm.form.valid">Sačuvaj vikendicu</button>
+            </form>
+        </div> <!-- kraj container za formu -->
+
+    </div> <!-- kraj glavnog container -->
+</main>
+
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 My Website. All rights reserved.</p>
+        </div>
+    </footer>
+    </body>

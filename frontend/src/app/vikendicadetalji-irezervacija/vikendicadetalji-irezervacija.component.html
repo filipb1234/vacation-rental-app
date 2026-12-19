@@ -1,0 +1,97 @@
+<body>
+    <header>
+        <div class="container">
+            <h1>Planinske vikendice</h1>     
+        </div>
+    </header>
+    
+    <main>
+        <div class="vikendica-details" *ngIf="vikendica">
+
+        <!-- Naziv i mesto -->
+        <h2>{{ vikendica.naziv }}</h2>
+        <p><strong>Mesto:</strong> {{ vikendica.mesto }}</p>
+
+        <!-- Galerija slika -->
+        <div class="galerija" *ngIf="vikendica.slike?.length">
+            <h3>Galerija</h3>
+            <div class="slike">
+            <img *ngFor="let slika of vikendica.slike" [src]="slika" alt="Slika vikendice" />
+            </div>
+        </div>
+
+        <!-- Usluge -->
+        <div class="usluge" *ngIf="vikendica.usluge">
+            <h3>Usluge</h3>
+            <p>{{ vikendica.usluge }}</p>
+        </div>
+
+        <!-- Cenovnik -->
+        <div class="cenovnik" *ngIf="vikendica.cenovnik?.length">
+            <h3>Cenovnik noćenja</h3>
+            <ul>
+            <li *ngFor="let cena of vikendica.cenovnik">
+                Period: {{ cena.pocetak_dan }}.{{ cena.pocetak_mesec }}. – {{ cena.kraj_dan }}.{{ cena.kraj_mesec }}., Cena: {{ cena.cena }} €
+            </li>
+            </ul>
+        </div>
+
+        <!-- Telefon -->
+        <p><strong>Telefon:</strong> {{ vikendica.kontakt_telefon }}</p>
+
+        <button (click)="nazadNaIzbor()" class="btn-nazad">Nazad na izbor vikendice</button>
+
+
+        </div>
+
+        <div class="rezervacija-steps">
+
+            <!-- Step 1: unos datuma i broja gostiju -->
+            <div *ngIf="step === 1">
+                <h3>Korak 1: Unesite podatke o boravku</h3>
+
+                <label>Datum početka:</label>
+                <input type="datetime-local" [(ngModel)]="rezervacija.datumPocetka" />
+
+                <label>Datum kraja:</label>
+                <input type="datetime-local" [(ngModel)]="rezervacija.datumKraja" />
+
+                <label>Broj odraslih:</label>
+                <input type="number" [(ngModel)]="rezervacija.odrasli" min="1" />
+
+                <label>Broj dece:</label>
+                <input type="number" [(ngModel)]="rezervacija.deca" min="0" />
+
+                <button (click)="nextStep()">Dalje</button>
+            </div>
+
+            <!-- Step 2: pregled podataka i plaćanje -->
+            <div *ngIf="step === 2">
+                <h3>Korak 2: Pregled i plaćanje</h3>
+
+                <p><strong>Vikendica:</strong> {{ vikendica.naziv }}</p>
+                <p><strong>Datumi boravka:</strong> {{ rezervacija.datumPocetka | date:'short' }} - {{ rezervacija.datumKraja | date:'short' }}</p>
+                <p><strong>Broj odraslih:</strong> {{ rezervacija.odrasli }}</p>
+                <p><strong>Broj dece:</strong> {{ rezervacija.deca }}</p>
+
+                <p><strong>Ukupna cena:</strong> {{ rezervacija.ukupnaCena | currency:'EUR' }}</p>
+
+                <label>Broj kartice: {{turista.kreditna_kartica}}</label>
+                <label>Promeni karticu za placanje</label><input type="text" [(ngModel)]="newBrojKartice" />
+
+                <label>Dodatni zahtevi:</label>
+                <textarea [(ngModel)]="rezervacija.opis" maxlength="500"></textarea>
+
+                <button (click)="prevStep()">Nazad</button>
+                <button (click)="submitRezervacija()">Rezerviši</button>
+            </div>
+
+            </div>
+
+    </main>
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 My Website. All rights reserved.</p>
+        </div>
+    </footer>
+    </body>
